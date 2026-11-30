@@ -40,14 +40,15 @@ class BackupService {
   }
 
   Future<bool> importDatabase() async {
-    final result =
-        await FilePicker.pickFiles(type: FileType.custom, allowedExtensions: ["fittracker"]);
+    final result = await FilePicker.pickFile(
+        type: FileType.custom, allowedExtensions: ["fittracker"]);
 
-    if (result == null) {
+    final path = result?.path;
+    if (path == null) {
       return false;
     }
 
-    final pickedFile = File(result.files.single.path!);
+    final pickedFile = File(path);
 
     final dbPath = await getDatabasesPath();
     final targetPath = join(dbPath, dbName);
